@@ -1,0 +1,41 @@
+Hosted App URL Format:
+
+Streamlit Community Cloud URL Structure:
+https://[app-name].streamlit.app
+
+URL Generation Rules:
+- App name derived from GitHub repository name
+- Automatic conversion to lowercase
+- Spaces and special characters replaced with hyphens
+- Maximum length: 63 characters
+
+Example URLs:
+Repository: lbv-prediction-app
+URL: https://lbv-prediction-app.streamlit.app
+
+Repository: hydrocarbon-burning-velocity
+URL: https://hydrocarbon-burning-velocity.streamlit.app
+
+Custom Domain Options:
+- Custom subdomain: [custom-name].streamlit.app
+- CNAME record: your-domain.com → [app-name].streamlit.app
+- SSL certificate: Automatically provisioned
+
+Current Project Expected URL:
+Based on repository naming conventions:
+https://laminar-burning-velocity-predictor.streamlit.app
+or
+https://lbv-ml-prediction.streamlit.app
+
+URL Features:
+- HTTPS encryption (automatic)
+- Global CDN distribution
+- High availability hosting
+- Automatic SSL renewal
+- Custom error pages
+
+Access Characteristics:
+- Public accessibility (no authentication required)
+- Mobile-responsive interface
+- Search engine indexable
+- Social media preview support

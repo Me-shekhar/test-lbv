@@ -1,0 +1,38 @@
+Model Hyperparameters:
+
+Current Implementation Uses Simplified Training:
+The project currently uses a simplified Random Forest model rather than the full GridSearchCV approach specified in requirements.
+
+Simplified Model Hyperparameters:
+- Algorithm: RandomForestRegressor (scikit-learn)
+- n_estimators: 100 (default)
+- max_depth: None (default - trees grow until leaves are pure)
+- min_samples_split: 2 (default)
+- min_samples_leaf: 1 (default)
+- max_features: 'sqrt' (default for regression)
+- random_state: 42 (for reproducibility)
+- n_jobs: -1 (use all available processors)
+
+Feature Selection:
+- Method: SelectKBest with mutual_info_regression
+- k: 8 features selected (min of 8 or total features available)
+
+Preprocessing:
+- Scaler: RobustScaler (robust to outliers)
+- Outlier Removal: Z-score based (|z| < 3)
+- Missing Value Handling: Median imputation for numeric features
+
+Note on Full Implementation:
+The requirements specify GridSearchCV with 1620 combinations:
+- n_estimators: [100, 300, 500, 700, 1000] (5 options)
+- max_depth: [10, 20, 30, 40, None] (5 options)  
+- min_samples_split: [5, 10, 20] (3 options)
+- min_samples_leaf: [2, 5, 10] (3 options)
+- max_features: ["sqrt", "log2", 0.3, 0.5] (4 options)
+- max_samples: [0.7, 0.8, 0.9] (3 options)
+Total: 5 × 5 × 3 × 3 × 4 × 3 = 1620 combinations
+
+Current model achieves:
+- MAE: 4.83 cm/s
+- R²: 0.876
+- Training samples: 728 (after outlier removal)

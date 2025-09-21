@@ -1,0 +1,82 @@
+Training Process Log:
+
+Current Implementation (Simplified Training):
+
+Training Execution:
+- Script: simple_train.py
+- Triggered: Automatically when model.pkl not found
+- Progress: No tqdm progress bar implemented
+- Training Time: ~5-10 seconds (simplified approach)
+
+Training Steps:
+1. Data Loading:
+   - Dataset: 900 total samples loaded from data.csv
+   - Columns: ['Hydrocarbon', 'Ti (K)', 'equivalent ratio', 'Pressure (atm)', 'LBV (cm/s)']
+
+2. Data Preprocessing:
+   - Missing value handling: Median imputation
+   - Outlier removal: Z-score filtering (|z| < 3)
+   - Samples after filtering: 728 (19% reduction)
+   - Unique hydrocarbons: 32 types
+
+3. Feature Engineering:
+   - Base features: 3 (Ti, equivalent ratio, Pressure)
+   - Engineered features: 5 (interactions, ratios, transformations)
+   - Total features: 8
+   - Hydrocarbon encoding: LabelEncoder
+
+4. Feature Selection:
+   - Method: SelectKBest with mutual_info_regression
+   - Features selected: 8 (all available features)
+   - No feature reduction performed
+
+5. Model Training:
+   - Algorithm: RandomForestRegressor
+   - Hyperparameters: Default scikit-learn settings
+   - Training method: Direct fit (no GridSearchCV)
+   - Cross-validation: None applied
+
+6. Performance Results:
+   - Training MAE: 2.73 cm/s
+   - Test MAE: 4.83 cm/s
+   - Test R²: 0.876
+   - Test RMSE: 7.28 cm/s
+
+7. Model Persistence:
+   - model.pkl: 5.65 MB (RandomForestRegressor)
+   - scaler.pkl: 750 bytes (RobustScaler)
+   - feature_names.pkl: 157 bytes (feature list)
+   - feature_selector.pkl: 441 bytes (SelectKBest)
+   - label_encoder.pkl: 796 bytes (LabelEncoder)
+   - model_metrics.pkl: 181 bytes (performance metrics)
+
+Console Output Example:
+```
+Starting simplified model training...
+Dataset: 764 samples with 32 hydrocarbons
+After outlier removal: 728 samples
+Features: 8
+Selected features: 8
+Training Random Forest...
+Train MAE: 2.7291
+Test MAE: 4.8281
+Test R²: 0.8761
+Saving models...
+Model training completed successfully!
+```
+
+Specified Requirements (Not Implemented):
+- GridSearchCV with 1620 hyperparameter combinations
+- 5-fold stratified cross-validation
+- tqdm progress bar for training process
+- SMOTEENN data balancing
+- Custom weighted MAE scoring
+- Sample weighting (2.0 for extreme LBV ranges)
+- Detailed logging of best parameters and scores
+- Training time estimation and completion tracking
+
+Training Performance Gap:
+- Current MAE: 4.83 cm/s
+- Target MAE: < 1 cm/s
+- Performance gap: 4.8x higher than target
+- Indicates need for full GridSearchCV optimization

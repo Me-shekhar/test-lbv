@@ -1,0 +1,38 @@
+Dataset Statistics and LBV Distribution:
+
+Total Dataset:
+- 900 total samples
+- 33 unique hydrocarbons (includes some duplicates like 'Propane' and 'propane')
+- After filtering and outlier removal: 728 samples used for training
+
+LBV Distribution (cm/s):
+- Count: 900 samples
+- Mean: 60.65 cm/s
+- Standard Deviation: 61.05 cm/s
+- Minimum: 6.23 cm/s
+- 25th Percentile: 34.85 cm/s
+- Median (50th): 47.90 cm/s
+- 75th Percentile: 64.63 cm/s
+- Maximum: 607.20 cm/s
+
+Hydrocarbon Sample Distribution:
+1. propane - 136 samples (highest)
+2. Alkane+air - 112 samples
+3. Methane+Air - 47 samples
+4. Ammonia+air (XNH3=0.3) - 33 samples
+5. Ammonia+air (XNH3=0.1) - 32 samples
+6. Ammonia+air (XNH3=0.2) - 32 samples
+7. Multiple hydrocarbons with 18-24 samples each
+8. Toluene+air - 15 samples (lowest)
+
+Data Quality Notes:
+- Dataset includes unnamed columns (Unnamed: 5, Unnamed: 6) that are ignored
+- Wide LBV range (6.23 to 607.20 cm/s) indicates diverse combustion characteristics
+- High standard deviation (61.05) suggests significant variability across hydrocarbon types
+- After outlier removal using z-score > 3, 728 samples retained (19% reduction)
+
+Feature Ranges:
+- Temperature (Ti): Varies by hydrocarbon type
+- Equivalence Ratio: Typically 0.6 to 1.4
+- Pressure: Typically 1 to 10 atm
+- LBV: Target variable with wide distribution as shown above

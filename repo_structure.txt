@@ -1,0 +1,52 @@
+Repository Structure and File Purposes:
+
+Project Root Directory Structure:
+├── app.py (16.7 KB) - Main Streamlit web application
+├── data.csv (28.8 KB) - Training dataset with hydrocarbon combustion data
+├── utils.py (12.9 KB) - Utility functions and LBVPredictor class
+├── simple_train.py (6.0 KB) - Simplified model training script
+├── train_model.py (12.6 KB) - Advanced training with hyperparameter optimization
+├── pyproject.toml (331 B) - Project dependencies and configuration
+├── replit.md (4.7 KB) - Project documentation and architecture
+├── model.pkl (5.65 MB) - Trained Random Forest model
+├── scaler.pkl (750 B) - RobustScaler for feature preprocessing
+├── feature_names.pkl (157 B) - Selected feature names list
+├── feature_selector.pkl (441 B) - SelectKBest feature selector
+├── label_encoder.pkl (796 B) - LabelEncoder for hydrocarbon types
+├── model_metrics.pkl (181 B) - Model performance metrics
+├── uv.lock (137.5 KB) - Dependency lock file
+├── .replit (649 B) - Replit configuration
+├── .streamlit/ - Streamlit configuration directory
+└── attached_assets/ - User-provided files and documentation
+
+File Purposes:
+
+Core Application Files:
+- app.py: Main Streamlit interface with prediction functionality
+- utils.py: LBVPredictor class and utility functions
+- data.csv: 900 samples of hydrocarbon combustion data
+
+Model Training Files:
+- simple_train.py: Current training implementation (simplified approach)
+- train_model.py: Full specification training (complex, not currently used)
+
+Model Artifacts:
+- model.pkl: Trained RandomForestRegressor (primary prediction model)
+- scaler.pkl: RobustScaler for input feature normalization
+- feature_names.pkl: List of 8 selected features
+- feature_selector.pkl: SelectKBest transformer for feature selection
+- label_encoder.pkl: Categorical encoding for hydrocarbon types
+- model_metrics.pkl: Performance metrics (MAE, R², RMSE)
+
+Configuration Files:
+- pyproject.toml: Python dependencies managed by uv
+- .replit: Replit environment configuration
+- .streamlit/config.toml: Streamlit server settings
+- replit.md: Project documentation and user preferences
+
+Data Flow:
+1. data.csv → Training scripts → Model artifacts (*.pkl)
+2. app.py → Loads model artifacts → Serves predictions
+3. User inputs → Feature engineering → Model prediction → Display
+
+Repository Size: ~6.0 MB total (primarily model.pkl at 5.65 MB)

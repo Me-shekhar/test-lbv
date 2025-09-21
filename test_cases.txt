@@ -1,0 +1,102 @@
+Sample Test Cases for LBV Prediction:
+
+Test Case 1: Methane+Air (Low LBV Range)
+Input:
+- Hydrocarbon: Methane+Air
+- Temperature: 600 K
+- Equivalence Ratio: 1.0
+- Pressure: 1.0 atm
+Expected Output: ~25-35 cm/s
+Actual Model Output: [Test when running]
+
+Test Case 2: Hydrogen+Air Mixture (High LBV Range)
+Input:
+- Hydrocarbon: Hydrogen+Air Mixture
+- Temperature: 800 K
+- Equivalence Ratio: 1.1
+- Pressure: 1.0 atm
+Expected Output: ~200-300 cm/s
+Actual Model Output: [Test when running]
+
+Test Case 3: Propane (Medium LBV Range)
+Input:
+- Hydrocarbon: propane
+- Temperature: 700 K
+- Equivalence Ratio: 0.9
+- Pressure: 2.0 atm
+Expected Output: ~35-50 cm/s
+Actual Model Output: [Test when running]
+
+Test Case 4: Ethanol+Air (Biofuel)
+Input:
+- Hydrocarbon: Ethanol+Air
+- Temperature: 650 K
+- Equivalence Ratio: 1.2
+- Pressure: 1.5 atm
+Expected Output: ~40-60 cm/s
+Actual Model Output: [Test when running]
+
+Test Case 5: Ammonia+air (XNH3=0.2) (Alternative Fuel)
+Input:
+- Hydrocarbon: Ammonia+air (XNH3=0.2)
+- Temperature: 750 K
+- Equivalence Ratio: 1.0
+- Pressure: 1.0 atm
+Expected Output: ~15-25 cm/s
+Actual Model Output: [Test when running]
+
+Edge Case Testing:
+
+Test Case 6: Minimum Temperature
+Input:
+- Hydrocarbon: Methane+Air
+- Temperature: 300 K (minimum)
+- Equivalence Ratio: 1.0
+- Pressure: 1.0 atm
+Expected: Warning message or low LBV prediction
+
+Test Case 7: Maximum Pressure
+Input:
+- Hydrocarbon: Hydrogen+Air Mixture
+- Temperature: 800 K
+- Equivalence Ratio: 1.0
+- Pressure: 50.0 atm (maximum)
+Expected: Reduced LBV due to pressure effects
+
+Test Case 8: Rich Mixture
+Input:
+- Hydrocarbon: propane
+- Temperature: 600 K
+- Equivalence Ratio: 2.0 (maximum)
+- Pressure: 1.0 atm
+Expected: Lower LBV due to rich conditions
+
+Unit Conversion Testing:
+
+Test Case 9: cm/s to m/s Conversion
+Input: Any valid parameters
+Expected: Same numerical prediction, unit displayed as m/s
+Conversion factor: divide by 100
+
+Test Case 10: History Functionality
+Actions:
+1. Make prediction with Methane+Air
+2. Make prediction with Hydrogen+Air Mixture
+3. Toggle "Show Prediction History"
+4. Verify table shows both predictions
+5. Click "Clear History"
+6. Verify table is empty
+
+Validation Testing:
+
+Test Case 11: Invalid Hydrocarbon (Should not occur with dropdown)
+Test Case 12: Out-of-range temperature (>3000 K)
+Test Case 13: Out-of-range equivalence ratio (>2.0)
+Test Case 14: Out-of-range pressure (>50.0 atm)
+
+Performance Testing:
+
+Test Case 15: Multiple rapid predictions
+Test Case 16: Session persistence across page refreshes
+Test Case 17: Model loading time measurement
+Test Case 18: Memory usage monitoring

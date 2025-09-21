@@ -1,0 +1,69 @@
+Input Handling and Feature Computation:
+
+Input Parameters:
+1. Hydrocarbon Selection:
+   - Method: st.selectbox dropdown
+   - Options: 32 hydrocarbon types (alphabetically sorted)
+   - Validation: Server-side check against known hydrocarbon list
+   - Encoding: LabelEncoder transforms to numeric values for model
+
+2. Temperature (Ti in K):
+   - Input: st.number_input
+   - Range: 300-3000 K (with validation warnings)
+   - Default: 600.0 K
+   - Step: 10.0 K
+   - Validation: Range guidance displayed based on selected hydrocarbon
+
+3. Equivalence Ratio:
+   - Input: st.number_input
+   - Range: 0.1-2.0 (with validation warnings)
+   - Default: 1.0
+   - Step: 0.01
+   - Validation: Dynamic range suggestions per hydrocarbon
+
+4. Pressure (atm):
+   - Input: st.number_input
+   - Range: 0.1-50.0 atm (with validation warnings)
+   - Default: 1.0 atm
+   - Step: 0.1 atm
+   - Validation: Typical range guidance provided
+
+Derived Feature Computation:
+The application computes engineered features in real-time:
+
+1. temp_equiv_interaction = Ti(K) × equivalent_ratio
+   - Captures temperature-mixture interaction effects
+
+2. temp_pressure_ratio = Ti(K) / Pressure(atm)
+   - Represents thermodynamic relationship
+
+3. equiv_squared = equivalent_ratio²
+   - Non-linear equivalence ratio effects
+
+4. log_temp = log(Ti(K))
+   - Logarithmic temperature transformation
+
+5. Hydrocarbon_encoded = LabelEncoder(hydrocarbon_name)
+   - Categorical encoding (0-31 range)
+
+Input Validation Logic:
+- Range checking with user-friendly warnings
+- Hydrocarbon-specific parameter suggestions
+- Real-time feedback on input validity
+- Error prevention through UI constraints
+
+Data Processing Pipeline:
+1. Raw inputs collected from UI
+2. Feature engineering applied automatically
+3. Feature scaling using pre-trained RobustScaler
+4. Feature selection using pre-trained SelectKBest
+5. Model prediction with Random Forest
+6. Post-processing and unit conversion
+7. Results formatting and display
+
+Error Handling:
+- Invalid hydrocarbon selection prevention
+- Out-of-range parameter warnings
+- Model loading failure messages
+- Prediction error recovery
+- Graceful degradation for edge cases

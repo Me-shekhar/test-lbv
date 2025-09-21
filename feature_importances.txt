@@ -1,0 +1,47 @@
+Feature Importances from Random Forest Model:
+
+Ranked by importance (higher values indicate more predictive power):
+
+1. Hydrocarbon_encoded: 0.2461 (24.61%)
+   - Most important feature
+   - Categorical encoding of hydrocarbon type
+   - Shows fuel type is critical for LBV prediction
+
+2. temp_pressure_ratio: 0.2319 (23.19%)
+   - Second most important feature
+   - Engineered feature: Temperature / Pressure
+   - Captures thermodynamic relationship effects
+
+3. log_temp: 0.2088 (20.88%)
+   - Third most important feature
+   - Logarithmic transformation of temperature
+   - Captures non-linear temperature effects
+
+4. Ti (K): 0.2048 (20.48%)
+   - Fourth most important feature
+   - Original temperature feature
+   - Core combustion parameter
+
+5. temp_equiv_interaction: 0.0322 (3.22%)
+   - Interaction between temperature and equivalence ratio
+   - Moderate importance for mixture effects
+
+6. equiv_squared: 0.0317 (3.17%)
+   - Squared equivalence ratio
+   - Captures non-linear mixture effects
+
+7. equivalent ratio: 0.0302 (3.02%)
+   - Original equivalence ratio feature
+   - Lower importance than engineered variants
+
+8. Pressure (atm): 0.0143 (1.43%)
+   - Lowest importance feature
+   - Direct pressure effect less significant
+   - More important through ratio relationships
+
+Key Insights:
+- Hydrocarbon type accounts for nearly 25% of prediction power
+- Temperature-related features (direct, log, ratio) dominate importance
+- Engineered features (ratios, interactions) add significant value
+- Pressure alone has minimal direct impact but important in ratios
+- Total importance sums to 1.0000 (100%)

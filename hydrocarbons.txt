@@ -1,0 +1,56 @@
+Supported Hydrocarbons (Alphabetically Sorted):
+
+The application supports exactly 32 hydrocarbon types as found in the dataset:
+
+1. Alkane+air
+2. Ammonia+air (XNH3=0.1)
+3. Ammonia+air (XNH3=0.2)
+4. Ammonia+air (XNH3=0.3)
+5. Dimethyl Ether+Air Mixture
+6. Ethanol+Air
+7. Ethene+Air
+8. Ethyl acetate+air
+9. Gasoline+air
+10. Hydrogen+Air Mixture
+11. Iso-Octane+Air mixtures
+12. Liquefied Petroleum Gas
+13. Methane+Air
+14. Methanol
+15. Methanol+Air
+16. Methyl Formate
+17. Methyl Formate + Air
+18. Propane
+19. Syngas
+20. Syngas+air
+21. Toluene+air
+22. decane+air
+23. ethyl valerate+air
+24. n-Butane+Air
+25. n-Butanol+Air
+26. n-Decane+Air
+27. n-Heptane+Air
+28. n-Pentane+Air
+29. n-Pentanol+Air
+30. n-Propanol
+31. n-Propanol+Air
+32. propane
+33. propane+air
+
+Notes:
+- Case-sensitive exact matching used in dropdown selection
+- Some variations exist (e.g., "Propane" vs "propane")
+- Hydrocarbon validation prevents unknown types
+- All names derived from actual dataset, not manually specified list
+- Uses st.selectbox for user selection (no text input allowed)
+
+Sample Distribution:
+- Highest: propane (136 samples)
+- Lowest: Toluene+air (15 samples)
+- Most hydrocarbons: 18-33 samples each
+- Total: 900 samples across all types
+
+Input Validation:
+- Dropdown selection only (prevents typos)
+- Server-side validation against known hydrocarbon list
+- Error displayed if invalid selection detected
+- LabelEncoder handles categorical encoding for model

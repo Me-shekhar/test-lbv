@@ -1,0 +1,60 @@
+Data Access and File Loading Strategy:
+
+Current Implementation:
+- Local file access within Replit environment
+- Direct file path references in application code
+- Model artifacts loaded from local pickle files
+
+File Access Methods:
+
+1. Local File Loading (Current):
+   - data.csv: pd.read_csv('data.csv')
+   - model.pkl: pickle.load(open('model.pkl', 'rb'))
+   - All model artifacts loaded locally
+   - Fast access, no network dependencies
+
+2. GitHub Raw URL Access (Alternative):
+   - Base URL: https://raw.githubusercontent.com/[user]/[repo]/main/
+   - Example: https://raw.githubusercontent.com/username/lbv-app/main/data.csv
+   - Advantages: Always synchronized with repository
+   - Disadvantages: Network dependency, larger latency
+
+3. GitHub LFS for Large Files:
+   - Required for files >100MB
+   - Current model.pkl (5.65MB) within standard limits
+   - Automatic handling in Streamlit Community Cloud
+
+File Loading Strategy by Environment:
+
+Development (Replit):
+- Local file access
+- Immediate availability
+- No authentication required
+
+Production (Streamlit Cloud):
+- Files deployed with application
+- Local access maintained
+- Automatic dependency resolution
+
+Data File Specifications:
+- data.csv (28.8 KB): Training dataset
+- model.pkl (5.65 MB): Random Forest model
+- scaler.pkl (750 B): Feature scaler
+- *.pkl files: All model artifacts
+
+Loading Performance:
+- Initial load time: ~2-3 seconds (model loading)
+- Cached after first load
+- Streamlit @st.cache_resource optimization applied
+
+Error Handling:
+- File not found exceptions
+- Pickle loading errors
+- Version compatibility checks
+- Graceful degradation strategies
+
+Deployment Considerations:
+- All files committed to repository
+- No external data dependencies
+- Self-contained application package
+- Reproducible deployments

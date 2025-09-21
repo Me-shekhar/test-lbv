@@ -1,0 +1,75 @@
+Testing Procedures:
+
+Local Testing (Replit Environment):
+Command: streamlit run app.py
+Port: 5000 (configured in .streamlit/config.toml)
+URL: http://0.0.0.0:5000
+
+Testing Checklist:
+
+1. Application Startup:
+   ✓ Model loading (5.65 MB Random Forest)
+   ✓ Data loading (900 samples)
+   ✓ UI initialization
+   ✓ Cache warming
+
+2. Hydrocarbon Dropdown Validation:
+   ✓ 32 hydrocarbon types displayed
+   ✓ Alphabetical sorting
+   ✓ No text input allowed
+   ✓ Exact name matching
+
+3. Input Parameter Testing:
+   ✓ Temperature: 300-3000 K range
+   ✓ Equivalence Ratio: 0.1-2.0 range  
+   ✓ Pressure: 0.1-50.0 atm range
+   ✓ Input validation warnings
+
+4. Prediction Functionality:
+   ✓ Feature engineering pipeline
+   ✓ Model inference
+   ✓ Result formatting
+   ✓ Unit conversion (cm/s ↔ m/s)
+
+5. History Feature:
+   ✓ Toggle checkbox functionality
+   ✓ Table display with proper columns
+   ✓ Clear history button
+   ✓ Session persistence
+
+6. Error Handling:
+   ✓ Model loading failures
+   ✓ Invalid input ranges
+   ✓ Prediction errors
+   ✓ Session state corruption
+
+Hosted App Testing:
+URL: https://[app-name].streamlit.app
+Environment: Streamlit Community Cloud
+
+Production Testing Checklist:
+1. Deployment verification
+2. Model artifact loading
+3. Performance under load
+4. Mobile responsiveness
+5. HTTPS certificate validation
+6. Cross-browser compatibility
+
+Performance Metrics:
+- Initial load time: ~3-5 seconds
+- Prediction time: <1 second
+- Memory usage: ~200-300 MB
+- Model size: 5.65 MB
+
+Current Test Results:
+- Application: Running successfully
+- Model loading: ✓ Working
+- Predictions: ✓ Functional  
+- History: ✓ Table display only
+- Visualizations: ✗ Removed per user request
+
+Known Issues:
+- MAE (4.83 cm/s) exceeds target (<1 cm/s)
+- Simplified training vs full GridSearchCV spec
+- 8 features vs 15 required features
+- No SMOTEENN data balancing applied

@@ -1,0 +1,23 @@
+Project File Structure and Sizes:
+
+app.py - 16,700 bytes - Main Streamlit application
+data.csv - 28,826 bytes - Dataset with hydrocarbon combustion data
+model.pkl - 5,652,957 bytes - Trained Random Forest model
+scaler.pkl - 750 bytes - Feature scaler for preprocessing
+feature_names.pkl - 157 bytes - Selected feature names
+feature_selector.pkl - 441 bytes - Feature selection transformer
+label_encoder.pkl - 796 bytes - Label encoder for hydrocarbon names
+model_metrics.pkl - 181 bytes - Model performance metrics
+utils.py - 12,863 bytes - Utility functions and LBVPredictor class
+simple_train.py - 5,963 bytes - Simplified model training script
+train_model.py - 12,573 bytes - Advanced model training with hyperparameter optimization
+pyproject.toml - 331 bytes - Project configuration and dependencies
+replit.md - 4,701 bytes - Project documentation and architecture
+dependencies.txt - 70 bytes - List of Python dependencies
+uv.lock - 137,552 bytes - Dependency lock file
+
+Configuration Files:
+.replit - 649 bytes - Replit configuration
+.streamlit/ - Directory for Streamlit configuration
+
+Total project size: ~5.9 MB (primarily model.pkl)

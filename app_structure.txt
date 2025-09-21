@@ -1,0 +1,65 @@
+Streamlit Application Structure:
+
+Main Application File: app.py (16,700 bytes)
+
+UI Components:
+
+1. Page Configuration:
+   - Title: "🔥 Laminar Burning Velocity Predictor"
+   - Layout: Wide layout for better space utilization
+   - Custom CSS styling with teal/cyan theme
+
+2. Header Section:
+   - Main title with fire emoji
+   - Subtitle: "Predict LBV for Hydrocarbon-Air Mixtures using Machine Learning"
+   - Description paragraph explaining the application purpose
+
+3. Sidebar Components:
+   - Hydrocarbon selection: st.selectbox with 32 options
+   - Input parameter fields:
+     * Temperature (Ti): st.number_input (300-3000 K)
+     * Equivalence Ratio: st.number_input (0.1-2.0)
+     * Pressure: st.number_input (0.1-50.0 atm)
+   - Unit selection toggle: st.radio (cm/s or m/s)
+   - History toggle: st.checkbox ("Show Prediction History")
+
+4. Main Content Area:
+   - Model information display
+   - Input validation and range guidance
+   - Prediction button: st.button("🔮 Predict LBV")
+   - Results display with formatted output
+   - Success/error messaging
+
+5. Prediction History Section:
+   - Conditional display based on history toggle
+   - Data table: st.dataframe with formatted columns
+   - Clear history button: st.button("🗑️ Clear History")
+   - Note: Chart visualization removed per user request
+
+6. Styling and Theme:
+   - Custom CSS with gradient backgrounds
+   - Teal/cyan color scheme (#06b6d4, #0891b2)
+   - Professional appearance with rounded corners
+   - Responsive design elements
+
+7. Session State Management:
+   - Prediction history storage
+   - Model caching for performance
+   - User input persistence
+
+8. Error Handling:
+   - Model loading error messages
+   - Input validation warnings
+   - Prediction failure handling
+   - Range validation feedback
+
+9. Caching Strategy:
+   - @st.cache_resource for model loading
+   - @st.cache_data for dataset loading
+   - Efficient memory management
+
+10. Interactive Features:
+    - Real-time input validation
+    - Dynamic range suggestions
+    - Unit conversion (cm/s ↔ m/s)
+    - Prediction confidence display

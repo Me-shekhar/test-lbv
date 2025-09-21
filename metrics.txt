@@ -1,0 +1,42 @@
+Model Performance Metrics:
+
+Overall Performance:
+- Mean Absolute Error (MAE): 4.83 cm/s
+- Root Mean Square Error (RMSE): 7.28 cm/s
+- R² Score: 0.876 (87.6% variance explained)
+- Dataset Size: 728 samples (after outlier removal)
+
+Performance Analysis:
+The current model does NOT meet the specified requirements:
+
+Target Requirements vs Actual Performance:
+- Required MAE: < 1 cm/s
+- Actual MAE: 4.83 cm/s (4.8x higher than target)
+
+- Required Accuracy: 95% of predictions within ±2 cm/s
+- Actual Performance: Not measured in current implementation
+
+Performance by LBV Range (estimated based on data distribution):
+- Lower LBV Range (<25th percentile, <34.85 cm/s): Performance not separately measured
+- Higher LBV Range (>75th percentile, >64.63 cm/s): Performance not separately measured
+
+Model Limitations:
+1. Simplified training approach used instead of full GridSearchCV
+2. Only 8 features instead of specified 15 engineered features
+3. No SMOTEENN data balancing applied
+4. No custom weighted MAE scoring function implemented
+5. No stratified sampling or sample weighting applied
+
+Training Performance:
+- Training MAE: 2.73 cm/s
+- Test MAE: 4.83 cm/s
+- Indicates some overfitting (test performance 77% worse than training)
+
+Recommendations for Improvement:
+1. Implement full GridSearchCV with 1620 hyperparameter combinations
+2. Add remaining 7 engineered features
+3. Apply SMOTEENN data balancing
+4. Implement custom weighted MAE scoring
+5. Add stratified sampling and sample weights
+6. Evaluate performance separately for lower/higher LBV ranges
+7. Measure percentage of predictions within ±2 cm/s tolerance

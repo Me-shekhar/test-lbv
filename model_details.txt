@@ -1,0 +1,78 @@
+Model Implementation Details:
+
+Current Implementation (Simplified Approach):
+The project uses a simplified Random Forest training approach rather than the full specification requirements.
+
+Actual Implementation:
+1. Data Preprocessing:
+   - Missing value handling: Median imputation for numeric features
+   - Outlier removal: Z-score based filtering (|z| < 3)
+   - Feature scaling: RobustScaler (robust to outliers)
+   - Label encoding: LabelEncoder for hydrocarbon types
+
+2. Feature Engineering (8 features instead of 15):
+   - Original features: Ti(K), equivalent ratio, Pressure(atm)
+   - Engineered features:
+     * temp_equiv_interaction = Ti(K) × equivalent_ratio
+     * temp_pressure_ratio = Ti(K) / Pressure(atm)
+     * equiv_squared = equivalent_ratio²
+     * log_temp = log(Ti(K))
+     * Hydrocarbon_encoded = LabelEncoder(Hydrocarbon)
+
+3. Feature Selection:
+   - Method: SelectKBest with mutual_info_regression
+   - Selected: Top 8 features (all available features)
+
+4. Model Training:
+   - Algorithm: RandomForestRegressor
+   - Hyperparameters: Default scikit-learn parameters
+   - No GridSearchCV optimization performed
+   - Train/test split: 80/20 with random_state=42
+
+5. Data Balancing:
+   - No SMOTEENN applied (requirement not implemented)
+   - No stratified sampling
+   - No sample weighting
+
+Specified Requirements (Not Implemented):
+
+1. Custom Weighted MAE Scoring Function:
+```python
+def weighted_mae(y_true, y_pred):
+    errors = np.abs(y_true - y_pred)
+    bins = pd.qcut(y_true, q=5, duplicates="drop")
+    weights = 1 / (y_true.groupby(bins).count() / len(y_true))
+    weights = weights.reindex(bins).values
+    weights = np.clip(weights, 1.0, 3.0)
+    penalty = np.where(errors > 1, errors * 2, errors)
+    return np.mean(penalty * weights)
+```
+
+2. SMOTEENN Data Balancing:
+```python
+from imblearn.combine import SMOTEENN
+smote_enn = SMOTEENN(random_state=42)
+X_train_resampled, y_train_resampled = smote_enn.fit_resample(X_train, y_train)
+```
+
+3. Sample Weighting:
+   - Apply 2.0 weight for LBV < 25th percentile and > 75th percentile
+   - Standard weight for middle range values
+
+4. GridSearchCV with 1620 Combinations:
+   - 5-fold stratified cross-validation
+   - Full hyperparameter grid as specified
+   - Progress tracking with tqdm
+
+5. Advanced Feature Engineering (15 features total):
+   - Additional derived features needed:
+     * Product features
+     * Sum/mean/std aggregations
+     * Polynomial features (degree=2)
+     * Additional interaction terms
+     * Molecular ratio features
+
+Performance Impact:
+- Current simplified approach: MAE = 4.83 cm/s, R² = 0.876
+- Target performance: MAE < 1 cm/s
+- Gap indicates need for full implementation of specified requirements

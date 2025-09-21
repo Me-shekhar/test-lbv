@@ -1,0 +1,45 @@
+Visualization Details:
+
+Current Implementation:
+- Visualization components have been REMOVED per user request
+- Only tabular history display remains active
+
+Previously Implemented (Now Removed):
+1. Plotly Chart for Prediction History:
+   - Type: Line chart with markers (go.Scatter)
+   - X-axis: Prediction sequence number
+   - Y-axis: LBV values (cm/s)
+   - Color scheme: Teal (#06b6d4, #0891b2)
+   - Template: plotly_dark theme
+   - Height: 400px
+   - Interactive features: Hover, zoom, pan
+
+Current Visualization:
+1. Prediction History Table:
+   - Component: st.dataframe
+   - Columns: Hydrocarbon, Temperature (K), Equiv. Ratio, Pressure (atm), LBV, Unit
+   - Features: Sortable columns, full-width display
+   - Styling: Streamlit default table styling
+   - Functionality: View-only, no interactions
+
+Removed Components:
+- Plotly graph objects import
+- Plotly express import
+- Chart generation code
+- Interactive plotting functionality
+- Data visualization for trends
+
+Remaining Visual Elements:
+- Custom CSS styling for main interface
+- Gradient backgrounds
+- Teal/cyan color theme
+- Professional card-style layouts
+- Responsive design elements
+- Formatted text displays
+
+Notes:
+- User specifically requested removal of visualization
+- Charts were removed but table history functionality preserved
+- Plotly dependencies remain installed but unused
+- Application focuses on prediction functionality only
+- Clean, minimal interface maintained

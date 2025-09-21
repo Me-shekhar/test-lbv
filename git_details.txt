@@ -1,0 +1,54 @@
+Git Commands and Repository Setup:
+
+Git Repository URL Format:
+https://github.com/[username]/[repository-name]
+
+Example:
+https://github.com/username/lbv-prediction-app
+
+Standard Git Setup Commands:
+```bash
+git init
+git add .
+git commit -m "Initial commit: LBV prediction app with Random Forest model"
+git branch -M main
+git remote add origin https://github.com/[username]/[repository-name].git
+git push -u origin main
+```
+
+Repository Configuration:
+- Branch: main (default)
+- Visibility: Public (required for Streamlit Community Cloud)
+- License: Not specified
+- README: Use replit.md content
+
+Git Workflow for Updates:
+```bash
+git add .
+git commit -m "Update model performance and features"
+git push origin main
+```
+
+Files to Include in Repository:
+✓ app.py - Main application
+✓ data.csv - Training dataset  
+✓ model.pkl - Trained model (may require Git LFS)
+✓ *.pkl - All model artifacts
+✓ pyproject.toml - Dependencies
+✓ README.md - Documentation
+✓ .gitignore - Exclude unnecessary files
+
+Git LFS Consideration:
+Large files (>100MB) may require Git Large File Storage:
+```bash
+git lfs track "*.pkl"
+git add .gitattributes
+git commit -m "Add Git LFS tracking"
+```
+
+Current model.pkl is 5.65MB, within GitHub limits.
+
+Remote Repository Integration:
+- GitHub integration with Streamlit Community Cloud
+- Automatic deployment on push to main branch
+- Repository must be publicly accessible

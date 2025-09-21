@@ -1,0 +1,34 @@
+Git Setup and Commands:
+
+Python Version: Python 3.11.10
+
+Git Repository Setup:
+- Repository is already initialized (.git directory present)
+- Project uses Git for version control
+
+Standard Git Commands for Setup:
+git init
+git add .
+git commit -m "Initial commit with Random Forest LBV prediction model"
+git remote add origin <repository_URL>
+git push -u origin main
+
+Current Git Status:
+- .git directory exists in project root
+- Project ready for GitHub integration
+- All necessary files present for deployment
+
+Repository Structure for GitHub:
+- app.py (main Streamlit application)
+- data.csv (training dataset)
+- model.pkl (trained Random Forest model)
+- scaler.pkl (feature scaler)
+- feature_names.pkl (selected features)
+- feature_selector.pkl (feature selection transformer)
+- label_encoder.pkl (hydrocarbon encoder)
+- model_metrics.pkl (performance metrics)
+- utils.py (utility functions)
+- pyproject.toml (dependencies)
+- replit.md (documentation)
+
+Note: Model files (*.pkl) are large and may require Git LFS for GitHub

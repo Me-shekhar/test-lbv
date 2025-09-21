@@ -1,0 +1,75 @@
+Application Functionality and Caching:
+
+Caching Strategy:
+1. Model Caching (@st.cache_resource):
+   - LBVPredictor instance cached for session persistence
+   - Prevents repeated model loading (5.65 MB Random Forest)
+   - Includes all preprocessors (scaler, selector, encoder)
+   - Cache key: Based on model file modification time
+
+2. Data Caching (@st.cache_data):
+   - Dataset loading cached for performance
+   - Hydrocarbon list generation cached
+   - Parameter range calculations cached
+   - Reduces repeated CSV parsing overhead
+
+Prediction Workflow:
+1. User Input Collection:
+   - Hydrocarbon selection from dropdown
+   - Parameter inputs with validation
+   - Unit preference selection
+
+2. Input Validation:
+   - Range checking with warnings
+   - Hydrocarbon validation against known types
+   - Parameter bounds enforcement
+
+3. Feature Engineering Pipeline:
+   - Raw feature extraction (Ti, equiv_ratio, Pressure)
+   - Derived feature computation (interactions, ratios, transforms)
+   - Feature vector assembly (8 features total)
+
+4. Model Preprocessing:
+   - Hydrocarbon encoding using LabelEncoder
+   - Feature scaling with RobustScaler
+   - Feature selection with SelectKBest
+
+5. Prediction Generation:
+   - Random Forest model inference
+   - Prediction bounds clipping
+   - Unit conversion (cm/s ↔ m/s)
+
+6. Results Display:
+   - Formatted prediction output
+   - Confidence indicators
+   - Success/error messaging
+
+Session State Management:
+- prediction_history: List of prediction records
+- Each record contains:
+  * hydrocarbon: Selected fuel type
+  * temperature: Input temperature (K)
+  * equiv_ratio: Input equivalence ratio
+  * pressure: Input pressure (atm)
+  * lbv: Prediction value (cm/s)
+  * display_value: Formatted for display
+  * unit: Selected unit (cm/s or m/s)
+  * timestamp: Prediction time
+
+History Functionality:
+- Toggle: st.checkbox("Show Prediction History")
+- Display: st.dataframe with formatted columns
+- Clear: st.button("Clear History") empties session state
+- Persistence: Within session only (resets on refresh)
+
+Performance Optimizations:
+- Lazy model loading (only when needed)
+- Cached computations for repeated operations
+- Efficient memory management
+- Minimal re-rendering through proper state management
+
+Error Recovery:
+- Model loading failure handling
+- Prediction error graceful degradation
+- Input validation with user feedback
+- Session state corruption recovery

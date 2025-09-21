@@ -1,0 +1,70 @@
+Streamlit Community Cloud Deployment Process:
+
+Prerequisites:
+1. GitHub Account: Required for authentication
+2. Public Repository: Must be publicly accessible
+3. Dependencies File: pyproject.toml or requirements.txt
+4. Main App File: app.py in repository root
+
+Deployment Steps:
+1. Sign in to Streamlit Community Cloud:
+   - URL: https://share.streamlit.io/
+   - Authentication: GitHub account login
+   - Grant repository access permissions
+
+2. Deploy New App:
+   - Click "Deploy an app" button
+   - Select GitHub repository option
+   - Choose repository: [username]/[repository-name]
+   - Branch: main (default)
+   - Main file path: app.py
+   - App URL: Customizable subdomain
+
+3. Configuration:
+   - App name: Generated from repository name
+   - Custom URL: [app-name].streamlit.app
+   - Environment: Python 3.11 (automatic detection)
+   - Dependencies: Auto-installed from pyproject.toml
+
+4. Build Process:
+   - Automatic dependency installation
+   - Model file loading (5.65 MB model.pkl)
+   - Application startup and health checks
+   - SSL certificate provisioning
+
+5. Deployment Status:
+   - Build logs: Real-time progress monitoring
+   - Health checks: Automatic application monitoring
+   - Error handling: Build failure notifications
+
+Requirements for Deployment:
+✓ Public GitHub repository
+✓ app.py in root directory
+✓ pyproject.toml with dependencies
+✓ All model files (*.pkl) committed
+✓ data.csv dataset file
+✓ .streamlit/config.toml for server settings
+
+Deployment Configuration:
+```toml
+[server]
+headless = true
+address = "0.0.0.0"
+port = 8501
+```
+
+Post-Deployment:
+- Automatic HTTPS provisioning
+- Custom domain support (optional)
+- Application monitoring and logs
+- Automatic restarts on repository updates
+- Resource limits: 1GB RAM, shared CPU
+
+Expected Deployment URL Format:
+https://[app-name].streamlit.app
+
+Troubleshooting:
+- Large files: Model artifacts within 1GB limit
+- Build failures: Check dependency compatibility
+- Memory issues: Optimize model loading
+- Port conflicts: Use default Streamlit port 8501
